@@ -17,7 +17,7 @@ I'm a Mac person, so it's made for the Mac first. The Linux server and the Windo
 
 Here's a demonstration of its salient features, in 2 minutes 44 and without a sound. Press play:
 
-https://github.com/user-attachments/assets/THE-FILM
+https://github.com/user-attachments/assets/a4410064-0db8-4f77-ac95-d349a928d0c4
 
 <p align="center">
   <img src="docs/media/01-three-bids.gif" alt="Three made-up computers in the RoeGrid dashboard. A job lands on the cluster, two more on the laptop and the workstation, then the job's panel shows the three bids" width="880">
