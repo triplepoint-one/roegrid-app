@@ -67,6 +67,18 @@ The jobs in the pictures belong to Kettle, a made-up rocket engine that runs on 
 | Jobs finished while the scheduler was killed 188 times | 2,800, and none ran twice | Bench only: pretend computers, cut off at random for 105 minutes. Every result was right, byte by byte. Version 1.5.22, 25 December 2026 |
 | What the scheduler costs your Mac | 27 MB of memory and 1% of one core | 90 minutes with three machines and running jobs, same MacBook Pro, 23 December 2026 |
 
+## Tested on
+
+| Device | System | What ran there |
+|---|---|---|
+| MacBook Pro with M5 Pro | macOS 27.3 | The scheduler, the dashboard, and jobs |
+| Windows PC | Windows 11 with WSL 2 | Jobs, and the setup |
+| Linux server with 256 cores | Linux | Jobs |
+| Small Linux computer with 4 cores | Ubuntu 24.04 | The setup, and jobs |
+| iPhone Air | iOS 27.2.1 | Pairing, progress, the countdown, buttons and messages |
+| Apple Watch Ultra 3 | watchOS 27.2.1 | The dot, and messages |
+| Samsung Galaxy Z Fold8 | Android 17, One UI 9 | Pairing, the jobs, the widget and buttons |
+
 ## What it can't do
 
 1. It writes no solvers. It runs yours: OpenFOAM, CalculiX, PyFR, Blender, CONVERGE, or any script. It can fetch CalculiX for you, and OpenFOAM on Linux and Windows.
