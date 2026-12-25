@@ -37,7 +37,7 @@ https://github.com/user-attachments/assets/ed2df1b3-42cf-4309-9a5f-3942f5e0cf0c
 | ![A running job in the dashboard turns to paused when somebody else fills the cluster, then continues at the same percentage](docs/media/02-freeze.gif) | ![The queue in the dashboard: one large job waits, two small jobs start before it on free cores](docs/media/03-gaps.gif) |
 | A colleague needs the cluster. The job holds its breath. | Small jobs find the gaps. |
 
-**Watch the countdown in the iPhone's Dynamic Island,** then pause, stop or reshuffle the queue from wherever you are. It also tells you when a job has failed or a long one is done, even with the app closed. That part takes Apple's paid developer account.
+**Watch the countdown in the iPhone's Dynamic Island,** then pause, stop or reshuffle the queue from wherever you are. To pair the two, scan a code on the computer's screen and type six digits. If a phone gets lost, you cut off only that one. The app also tells you when a job has failed or a long one is done, even with the app closed. That part takes Apple's paid developer account.
 
 **The Apple Watch has one dot.** Red means keep the Mac on, green means you may close the lid.
 
@@ -73,15 +73,16 @@ The jobs in the pictures belong to Kettle, a made-up rocket engine that runs on 
 2. The scheduler needs a computer that is awake. Jobs that already run carry on without it, new ones wait.
 3. The first guess about a new kind of job can be badly wrong. It starts at ten minutes and gets better from there.
 4. It's a queue for one person. There are no accounts, and everybody who can use your account on that computer can use the queue.
-5. Not tested yet: any computer that isn't mine. The game has only been a pretend one, and PyFR has only had one small case to solve.
+5. The phone and watch apps aren't in any store. There's one for Android by now, and it has met exactly one real phone.
+6. Not tested yet: any computer that isn't mine. The game has only been a pretend one, and PyFR has only had one small case to solve.
 
 ## What leaves your computer
 
-Your cases travel over SSH to the computers you added, and to nobody else. There is no account, no analytics and no update check. Two parts are optional: the phone apps read a small summary of the queue through a relay in your Cloudflare account, and an AI companion sees what it asks for, such as job names and log lines. If you switch on messages for the iPhone, Apple learns that a job has ended and whether it failed, but not which one.
+Your cases travel over SSH to the computers you added, and to nobody else. There is no account, no analytics and no update check. Two parts are optional: the phone apps read a small summary of the queue through a relay in your Cloudflare account, and an AI companion sees what it asks for, such as job names and log lines. If you switch on messages for a phone, Apple or Google learns that a job has ended and whether it failed, but not which one.
 
 ## How it's made
 
-The scheduler is plain Python with nothing to install, the dashboard is one HTML file, and small helper scripts travel to the other computers over SSH. The Mac, iPhone and watch apps are written in Swift.
+The scheduler is plain Python with nothing to install, the dashboard is one HTML file, and small helper scripts travel to the other computers over SSH. The Mac, iPhone and watch apps are written in Swift, and the Android app in Kotlin.
 
 Made by Rohan Vimal at [Triple Point](https://triplepoint.one). The code was developed with Claude. The queue still beats us both at remembering which machine is free.
 
@@ -104,6 +105,7 @@ RoeGrid only decides who works next. The work is done by other people's software
 | Wolf Vollprecht ([@wolfv](https://github.com/wolfv)) and the [mamba team](https://github.com/mamba-org) | micromamba, for jobs that bring their Python along |
 | Yonas Kolb ([@yonaskolb](https://github.com/yonaskolb)) | [XcodeGen](https://github.com/yonaskolb/XcodeGen), which sets up the project of the phone apps |
 | [Apple](https://developer.apple.com) | SwiftUI, which draws the apps, and the Dynamic Island a running job sits in |
+| Google's [Android](https://developer.android.com/compose) team, [JetBrains](https://github.com/JetBrains/kotlin), Sean Owen ([@srowen](https://github.com/srowen)) and Jesse Wilson ([@swankjesse](https://github.com/swankjesse)) | Jetpack Compose, Kotlin, ZXing and OkHttp, which the Android app is made with |
 | [Cloudflare](https://github.com/cloudflare/workers-sdk) | Wrangler, which puts the relay for the phone in place |
 | Arne Beer ([@Nukesor](https://github.com/Nukesor)) and the people behind HEFT, Dask, Slurm, Flux, HTCondor, BOINC and Kueue | The ideas |
 | The [Python](https://www.python.org) community | Everything here is written in it |
@@ -114,6 +116,6 @@ RoeGrid only decides who works next. The work is done by other people's software
 
 Made by Triple Point. Not affiliated with, endorsed by or sponsored by the companies named here. The names and logos of the Roe tools and Triple Point belong to Triple Point.
 
-Apple, Dynamic Island, iPhone, Mac and macOS are trademarks of Apple Inc., registered in the U.S. and other countries and regions. CONVERGE and CONVERGE Studio are trademarks of Convergent Science. Claude is a trademark of Anthropic, PBC. Windows is a trademark of the Microsoft group of companies. This offering is not approved or endorsed by OpenCFD Limited, producer and distributor of the OpenFOAM software via www.openfoam.com, and owner of the OPENFOAM® and OpenCFD® trade marks. All other names belong to their owners.
+Apple, Dynamic Island, iPhone, Mac and macOS are trademarks of Apple Inc., registered in the U.S. and other countries and regions. CONVERGE and CONVERGE Studio are trademarks of Convergent Science. Claude is a trademark of Anthropic, PBC. Windows is a trademark of the Microsoft group of companies. Android is a trademark of Google LLC. This offering is not approved or endorsed by OpenCFD Limited, producer and distributor of the OpenFOAM software via www.openfoam.com, and owner of the OPENFOAM® and OpenCFD® trade marks. All other names belong to their owners.
 
 All rights reserved, see the [licence](LICENSE).
