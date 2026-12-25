@@ -9,11 +9,11 @@ I used to start every simulation by hand, on one machine. Now a laptop, a workst
 
 It works through a standalone desktop interface, along with your favourite AI companions.
 
-I'm a Mac person, so it's made for the Mac first. The Linux server and the Windows PC take their orders from there.
+I'm a Mac person, so it's made for the Mac first. It also lives on Linux and on Windows, and one computer is enough.
 
 | Can I have it? | Made for | Tested |
 |---|---|---|
-| Not yet. This page shows what it does. There's nothing to download, and the source stays with me | A Mac first. The other computers run Linux, or Windows with WSL 2 | On one Mac, one Windows PC and one Linux server. Nobody else's yet |
+| Not yet. This page shows what it does. There's nothing to download, and the source stays with me | A Mac first, with macOS 13 or newer. Also Linux, and Windows with WSL 2. More computers of any of these can join in | On one Mac, one Windows PC and two Linux computers. Nobody else's yet |
 
 Here's a demonstration of its salient features, in 2 minutes 44 and without a sound. Press play:
 
@@ -64,10 +64,10 @@ The jobs in the pictures belong to Kettle, a made-up rocket engine that runs on 
 
 ## What it can't do
 
-1. It brings no solvers. It runs yours: OpenFOAM, CalculiX, PyFR, Blender, CONVERGE, or any script.
-2. The scheduler needs a Mac that is awake. Jobs that already run carry on without it, new ones wait.
+1. It writes no solvers. It runs yours: OpenFOAM, CalculiX, PyFR, Blender, CONVERGE, or any script. It can fetch CalculiX for you, and OpenFOAM on Linux and Windows.
+2. The scheduler needs a computer that is awake. Jobs that already run carry on without it, new ones wait.
 3. The first guess about a new kind of job can be badly wrong. It starts at ten minutes and gets better from there.
-4. It's a queue for one person. There are no accounts, and everybody who can use your Mac account can use the queue.
+4. It's a queue for one person. There are no accounts, and everybody who can use your account on that computer can use the queue.
 5. Not tested yet: any computer that isn't mine. The game has only been a pretend one, and PyFR has only had one small case to solve.
 
 ## What leaves your computer
