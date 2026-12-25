@@ -45,6 +45,10 @@ https://github.com/user-attachments/assets/ed2df1b3-42cf-4309-9a5f-3942f5e0cf0c
 
 **After a power cut,** the job puts itself back in the queue.
 
+**When the line drops or a disk is full,** it goes on where it was and tries again for as long as it takes. A job still runs only once. When it can't help itself, it tells you on the dashboard, on your screen and on the iPhone.
+
+**One setup for a Mac, Linux and Windows.** It looks at the computer, asks up to six questions, and shows what it would install before it does anything.
+
 | | |
 |---|---|
 | ![The countdown of a running job in the iPhone's Dynamic Island and on the lock screen](docs/media/04-dynamic-island.gif) | ![The workstation is full with a game, so a render starts on the laptop, and the job's panel gives the reason](docs/media/05-game.gif) |
@@ -60,6 +64,7 @@ The jobs in the pictures belong to Kettle, a made-up rocket engine that runs on 
 | Guesses for a kind of job it has seen twice | Half of the jobs took between 0.75 and 1.12 times the guess | 189 jobs of a minute or longer, same days |
 | 32 stress analyses, one after the other on the laptop | 22 minutes | 41.4 s for one, times 32. CalculiX with 8 threads on a MacBook Pro with M5 Pro, 3 December 2026 |
 | The same 32, all at once on the cluster | 92 seconds | CalculiX, 8 cores each, on a Linux server with 256 cores, 13 December 2026 |
+| Jobs finished while the scheduler was killed 188 times | 2,800, and none ran twice | Bench only: pretend computers, cut off at random for 105 minutes. Every result was right, byte by byte. Version 1.5.22, 25 December 2026 |
 | What the scheduler costs your Mac | 27 MB of memory and 1% of one core | 90 minutes with three machines and running jobs, same MacBook Pro, 23 December 2026 |
 
 ## What it can't do
@@ -92,7 +97,8 @@ RoeGrid only decides who works next. The work is done by other people's software
 | The [Blender](https://www.blender.org) community | Renders |
 | [Convergent Science](https://convergecfd.com) | CONVERGE, for combustion |
 | Richard Hipp and the [SQLite](https://sqlite.org) developers | The one file that holds the queue and its history |
-| The OpenBSD project | [OpenSSH](https://www.openssh.org), the road every job travels on |
+| The OpenBSD project | [OpenSSH](https://www.openssh.org), the road every job travels on, and [LibreSSL](https://www.libressl.org), which checks every tap from the phone |
+| Daniel Stenberg ([@bagder](https://github.com/bagder)) and everyone who works on curl | [curl](https://curl.se), which asks Apple to wake the iPhone |
 | Kristaps Dzonsons ([@kristapsdz](https://github.com/kristapsdz)) | openrsync, which copies the cases on a Mac |
 | Andrew Tridgell, Paul Mackerras, Wayne Davison and Zen Dodd ([@steadytao](https://github.com/steadytao)) | [rsync](https://github.com/RsyncProject/rsync), which copies them everywhere else |
 | Wolf Vollprecht ([@wolfv](https://github.com/wolfv)) and the [mamba team](https://github.com/mamba-org) | micromamba, for jobs that bring their Python along |
